@@ -16,6 +16,39 @@ when the optimizer has no positive-premium solution. Benchmarked against SPY.
 
 ---
 
+## Assignment
+
+This project was built as a course exercise: implement and backtest an
+ETF portfolio-management strategy. The brief was:
+
+- Use **[skfolio](https://skfolio.org)** or **[PyPortfolioOpt](https://pyportfolioopt.readthedocs.io)** (this project uses PyPortfolioOpt).
+- Backtest on **daily data** (yfinance allowed).
+- Hold **5–20 ETFs** (e.g. SPY, TLT, LQD, GLD, IBIT).
+- **Long-only.**
+- Rebalance **daily or weekly**.
+- Account for **transaction costs**.
+- **Walk-forward** testing.
+
+### How the implementation maps to the brief
+
+| Requirement | This implementation |
+|---|---|
+| skfolio / PyPortfolioOpt | PyPortfolioOpt (`EfficientFrontier`, Ledoit-Wolf shrinkage) |
+| Daily data via yfinance | daily adjusted closes, 2015–2024 |
+| 5–20 ETFs | 5 ETFs: SPY, DIA, VTI, GLD, QQQ |
+| Long-only | `weight_bounds=(0, 0.4)` |
+| Transaction costs | 0.10% on traded notional |
+| Walk-forward | rolling 252-day train window |
+| Rebalance daily / weekly | **rebalanced ~monthly (every 22 trading days)** — see note below |
+
+**Note on rebalancing.** The brief asks for daily or weekly rebalancing; this
+implementation rebalances **monthly**. This is a deliberate deviation: at 0.10%
+costs, re-solving a mean-variance portfolio every day or week churns the weights
+and lets transaction costs erode the edge, so a monthly cadence was chosen to
+keep turnover realistic. To follow the brief literally, set
+`rebalance_period = 5` (weekly) or `1` (daily) at the top of the backtest and
+re-run.
+
 ## What it does
 
 On each rebalance date the strategy looks back over a rolling training window,
