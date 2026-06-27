@@ -1,0 +1,13 @@
+# Data
+yfinance>=0.2.40          # daily adjusted ETF prices
+
+# Core
+pandas>=2.0
+numpy>=1.24
+
+# Portfolio optimization
+PyPortfolioOpt>=1.5.5     # mean-variance optimization, covariance shrinkage
+
+# Reporting / progress
+plotly>=5.20             # interactive equity-curve chart
+tqdm>=4.66
